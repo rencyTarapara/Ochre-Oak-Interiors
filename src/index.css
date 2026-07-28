@@ -1,0 +1,372 @@
+/* =========================================================
+   OCHRE & OAK INTERIORS — Design tokens
+   Palette drawn from the studio's own material board:
+   limewashed plaster walls, oak joinery, ochre pigment,
+   and a quiet sage used sparingly for life/growth.
+========================================================= */
+
+:root {
+  --color-plaster: #ede6d8;   /* page background: limewash */
+  --color-plaster-deep: #e2d8c4; /* section alt background */
+  --color-ink: #2b241c;       /* primary text: charred oak */
+  --color-ink-soft: #5c5245;  /* secondary text */
+  --color-oak: #7a4e2c;       /* wood accent */
+  --color-ochre: #b9822c;     /* primary accent: pigment */
+  --color-ochre-deep: #96681f;
+  --color-sage: #6d7357;      /* secondary accent */
+  --color-cream: #faf6ec;     /* card surfaces */
+  --color-line: rgba(43, 36, 28, 0.12);
+
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius: 2px; /* near-square, joinery-like edges, not soft SaaS corners */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-plaster);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4,
+.font-display {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---- Utility / eyebrow text ------------------------------------ */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ochre-deep);
+}
+
+.eyebrow--light {
+  color: var(--color-plaster);
+  opacity: 0.85;
+}
+
+/* ---- Buttons ------------------------------------------------------ */
+.btn-ochre {
+  background-color: var(--color-ink);
+  color: var(--color-plaster) !important;
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius);
+  padding: 0.85rem 1.9rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.btn-ochre:hover {
+  background-color: var(--color-ochre);
+  border-color: var(--color-ochre);
+  color: var(--color-ink) !important;
+  transform: translateY(-1px);
+}
+
+.btn-outline-ink {
+  background-color: transparent;
+  color: var(--color-ink) !important;
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius);
+  padding: 0.85rem 1.9rem;
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  transition: all 0.25s ease;
+}
+.btn-outline-ink:hover {
+  background-color: var(--color-ink);
+  color: var(--color-plaster) !important;
+}
+
+.btn-outline-light-custom {
+  background-color: transparent;
+  color: var(--color-plaster) !important;
+  border: 1px solid rgba(250, 246, 236, 0.55);
+  border-radius: var(--radius);
+  padding: 0.85rem 1.9rem;
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  transition: all 0.25s ease;
+}
+.btn-outline-light-custom:hover {
+  background-color: var(--color-plaster);
+  color: var(--color-ink) !important;
+  border-color: var(--color-plaster);
+}
+
+/* ---- Section rhythm ------------------------------------------------ */
+.section {
+  padding: 6rem 0;
+}
+.section-tight {
+  padding: 4rem 0;
+}
+.section-alt {
+  background-color: var(--color-plaster-deep);
+}
+.section-ink {
+  background-color: var(--color-ink);
+  color: var(--color-plaster);
+}
+.section-ink h1, .section-ink h2, .section-ink h3 {
+  color: var(--color-plaster);
+}
+
+.divider-swatch {
+  display: flex;
+  height: 6px;
+  width: 96px;
+}
+.divider-swatch span {
+  flex: 1;
+}
+
+/* ---- Navbar --------------------------------------------------------- */
+.navbar-custom {
+  background-color: rgba(237, 230, 216, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-line);
+  padding-top: 1.1rem;
+  padding-bottom: 1.1rem;
+}
+.brand-mark {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-ink) !important;
+}
+.brand-mark em {
+  font-style: italic;
+  color: var(--color-ochre);
+}
+.nav-link-custom {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-ink) !important;
+  padding: 0.5rem 1rem !important;
+  position: relative;
+}
+.nav-link-custom.active-link::after {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.15rem;
+  height: 2px;
+  background-color: var(--color-ochre);
+}
+
+/* ---- Cards ------------------------------------------------------------ */
+.card-custom {
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  height: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-custom:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 40px -20px rgba(43, 36, 28, 0.28);
+}
+
+.service-index {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--color-ochre-deep);
+  font-style: italic;
+}
+
+/* ---- Testimonials ------------------------------------------------------ */
+.testimonial-card {
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 2.6rem;
+  height: 100%;
+}
+.testimonial-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+.testimonial-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--color-line);
+}
+
+/* ---- Before / After slider -------------------------------------------- */
+.ba-slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-line);
+  cursor: ew-resize;
+  user-select: none;
+  background-color: var(--color-plaster-deep);
+}
+.ba-slider img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.ba-slider .ba-after {
+  z-index: 1;
+}
+.ba-slider .ba-before-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+}
+.ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--color-plaster);
+  z-index: 3;
+  transform: translateX(-1px);
+}
+.ba-handle-grip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-plaster);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  font-size: 0.85rem;
+  color: var(--color-ink);
+  letter-spacing: 0.05em;
+}
+.ba-tag {
+  position: absolute;
+  top: 0.85rem;
+  z-index: 4;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.65rem;
+  background-color: rgba(43, 36, 28, 0.75);
+  color: var(--color-plaster);
+  border-radius: var(--radius);
+}
+.ba-tag--before { left: 0.85rem; }
+.ba-tag--after { right: 0.85rem; }
+
+/* ---- Portfolio filter pills --------------------------------------------- */
+.filter-pill {
+  border: 1px solid var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.filter-pill.active,
+.filter-pill:hover {
+  background-color: var(--color-ink);
+  color: var(--color-plaster);
+}
+
+/* ---- Contact form -------------------------------------------------------- */
+.form-control-custom {
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+}
+.form-control-custom:focus {
+  outline: none;
+  border-color: var(--color-ochre);
+  box-shadow: 0 0 0 3px rgba(185, 130, 44, 0.18);
+}
+.form-label-custom {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  margin-bottom: 0.4rem;
+}
+
+/* ---- Footer --------------------------------------------------------------- */
+.footer-custom {
+  background-color: var(--color-ink);
+  color: var(--color-plaster);
+  padding: 3.5rem 0 2rem;
+}
+.footer-custom a:hover {
+  color: var(--color-ochre);
+}
+
+/* ---- Misc ------------------------------------------------------------------ */
+.hover-lift {
+  transition: transform 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+@media (max-width: 767.98px) {
+  .section { padding: 4rem 0; }
+}
